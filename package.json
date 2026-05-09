@@ -1,0 +1,26 @@
+{
+  "name": "lab-6",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^15.5.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "koa": "^3.2.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-router": "^14.0.0",
+    "koa-static": "^5.0.0",
+    "nodemailer": "^8.0.7",
+    "resend": "^6.12.3",
+    "restify": "^9.1.0"
+  }
+}
