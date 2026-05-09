@@ -45,16 +45,16 @@ async function initReviews(variant) {
 function initModal() {
     const modal = document.getElementById('contact-modal');
     const closeBtn = document.querySelector('.close-button');
-    const form = modal.querySelector('form'); // Знаходимо форму всередині модалки
+    const form = modal.querySelector('form'); 
 
     if (!modal) return;
 
-    // Автоматичне відкриття через 60 сек
+    
     setTimeout(() => {
         modal.style.display = 'flex'; 
     }, 60000);
 
-    // Закриття модалки
+    
     closeBtn.onclick = () => {
         modal.style.display = 'none';
     };
@@ -65,10 +65,10 @@ function initModal() {
         }
     };
 
-    // --- НОВИЙ КОД ТУТ ---
+    
     if (form) {
         form.addEventListener('submit', async function(e) {
-            e.preventDefault(); // ЗУПИНЯЄМО Formspree
+            e.preventDefault();
 
             const formData = {
                 name: this.name.value,
@@ -78,7 +78,7 @@ function initModal() {
             };
 
             try {
-                // Відправляємо дані на твій Koa сервер
+                
                 const response = await fetch('/api/contact', {
                     method: 'POST',
                     headers: {
@@ -91,8 +91,8 @@ function initModal() {
 
                 if (response.ok) {
                     alert('Успіх: ' + result.message);
-                    this.reset(); // Очистити поля форми
-                    modal.style.display = 'none'; // Закрити вікно
+                    this.reset(); 
+                    modal.style.display = 'none'; 
                 } else {
                     alert('Помилка: ' + result.message);
                 }
@@ -102,7 +102,7 @@ function initModal() {
             }
         });
     }
-    // --- КІНЕЦЬ НОВОГО КОДУ ---
+    
 }
 
 function initThemeLogic() {

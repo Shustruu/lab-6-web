@@ -10,15 +10,15 @@ const app = new Koa();
 const router = new Router();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// 1. Обробка JSON та статичних файлів
+
 app.use(bodyParser());
 app.use(serve(path.join(__dirname, 'public')));
 
-// 2. Маршрут для форми зворотного зв'язку
+
 router.post('/api/contact', async (ctx) => {
     const { name, email, phone, message } = ctx.request.body;
 
-    // Валідація
+
     if (!name || !email || !message) {
         ctx.status = 400;
         ctx.body = { message: 'Заповніть усі обов’язкові поля!' };
@@ -26,10 +26,10 @@ router.post('/api/contact', async (ctx) => {
     }
 
     try {
-        // Відправка через Resend
+   
         await resend.emails.send({
             from: 'onboarding@resend.dev',
-            to: 'leon2006maz@gmail.com', // Твоя пошта
+            to: 'leon2006maz@gmail.com', 
             subject: `Lab 6 (Koa): Message from ${name}`,
             html: `
                 <h3>Нове повідомлення з сайту</h3>
@@ -49,7 +49,7 @@ router.post('/api/contact', async (ctx) => {
     }
 });
 
-// Підключення роутера
+
 app.use(router.routes()).use(router.allowedMethods());
 
 const PORT = 3000;
